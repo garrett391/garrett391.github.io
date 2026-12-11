@@ -2,6 +2,31 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+  // Case- and spelling-tolerant redirects to project sites. The first path
+  // segment is lowercased and stripped of non-letters (so "Still-Point",
+  // "still_point", "SHED" etc. all match), then tested against each pattern.
+  (function () {
+    var redirects = [
+      { match: /^stil+points?$/,           repo: "Stillpoint" },
+      { match: /^sheds?(cardgame)?$/,       repo: "SHED-Card-Game" }
+    ];
+    var parts = location.pathname.split("/");
+    var first = parts[1] || "";
+    var key;
+    try { key = decodeURIComponent(first); } catch (e) { key = first; }
+    key = key.toLowerCase().replace(/\.html?$/, "").replace(/[^a-z]/g, "");
+    for (var i = 0; i < redirects.length; i++) {
+      var r = redirects[i];
+      // Skip the exact repo name so a missing project site can't cause a redirect loop.
+      if (r.match.test(key) && first !== r.repo) {
+        location.replace("https://garrett391.github.io/" + r.repo + "/" +
+          parts.slice(2).join("/") + location.search + location.hash);
+        return;
+      }
+    }
+  })();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Not found — Garrett Michael</title>
 <meta name="color-scheme" content="dark">
