@@ -148,8 +148,6 @@ main{position:relative; overflow-x:clip}
 .proj h3{font-size:clamp(1.6rem,3.4vw,2.15rem); letter-spacing:-.035em; width:100%}
 .proj-src{font-family:var(--mono); font-size:11px; letter-spacing:.1em; color:var(--ash); border:0}
 .proj-src:hover{color:var(--accent)}
-.proj-src.play{color:var(--accent)}
-.proj-src.play:hover{color:var(--bone)}
 .proj-src::after{content:" ↗"}
 .pae{display:flex; flex-direction:column; gap:15px; margin-top:6px}
 .pae>div{display:grid; grid-template-columns:70px 1fr; gap:18px; align-items:baseline}
@@ -218,9 +216,10 @@ main{position:relative; overflow-x:clip}
 .game-more{font-size:.95rem; color:var(--ash)}
 .game .tags{margin-top:18px}
 .game:hover .tags li{color:var(--ash)}
-.game-links{display:flex; align-items:center; flex-wrap:wrap; gap:10px 20px;
+/* the button row: Play / Try it, then Source and friends. Shared by game and app cards */
+.card-links{display:flex; align-items:center; flex-wrap:wrap; gap:10px 20px;
   margin-top:auto; padding-top:24px}
-.game-links .more{margin-top:0}
+.proj .card-links{padding-top:26px}
 .play-btn{display:inline-flex; align-items:center; gap:8px; font-family:var(--mono); font-size:11px;
   letter-spacing:.14em; text-transform:uppercase; font-weight:500;
   color:var(--void); background:var(--accent); border:1px solid var(--accent);
@@ -398,7 +397,7 @@ main{position:relative; overflow-x:clip}
   body{background:#fff; color:#1c1c1c; font-size:10.2pt; line-height:1.45; overflow:visible}
   body::after,.hero-glow,.detail-glow{display:none}
   .topbar,.ticker,.portrait,.proj-shots,.foot,.cta p,.more,.lightbox,.gallery,.back,
-  .screen-only,.proj-src,.game .shot,.game-links,.game-more{display:none !important}
+  .screen-only,.proj-src,.game .shot,.card-links,.game-more{display:none !important}
   /* games print as a short list: name, chips, one line */
   .games{display:flex; flex-direction:column; gap:8pt}
   .game{border:0; border-radius:0; background:#fff; box-shadow:none; break-inside:avoid}

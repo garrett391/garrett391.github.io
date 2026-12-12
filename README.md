@@ -13,5 +13,5 @@ Source for [garrett391.github.io](https://garrett391.github.io/), Garrett Michae
 Plain HTML, CSS and a little JavaScript, with no build step: GitHub Pages serves the files as they are.
 
 - `index.html` is the homepage. The Résumé button prints it; the print styles at the end of `styles.css` turn it into a résumé.
-- `projects/` has the longer write-ups.
+- `projects/` has the health tracker write-up (the app is private, so it gets a page instead of a Try it button).
 - `404.html` also redirects misspelled game links (any capitalisation of `/stillpoint`, `/shed` and so on) to the right game.
