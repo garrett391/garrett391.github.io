@@ -45,6 +45,10 @@ img{max-width:100%; display:block}
 a{color:var(--bone); text-decoration:none; border-bottom:1px solid var(--edge-lit); transition:border-color .2s,color .2s}
 a:hover{border-bottom-color:var(--bone)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--bone); outline-offset:4px; border-radius:3px}
+/* The hero and detail glows are wider than a phone. body's overflow-x alone
+   doesn't stop iOS from letting the page drift sideways, so main clips them;
+   clip (not hidden) leaves vertical overflow and position:sticky alone. */
+main{position:relative; overflow-x:clip}
 .wrap{max-width:var(--maxw); margin:0 auto; padding:0 var(--pad); position:relative; z-index:2}
 .k{font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--ash-dim)}
 
@@ -69,15 +73,16 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--bone); outline-offs
 .btn svg{width:13px; height:13px; flex:none}
 
 /* ═══════════════════  HERO  ═══════════════════ */
-/* the three blooms are the three project accents, out of focus */
-.hero-glow{position:absolute; top:0; left:50%; transform:translateX(-50%);
+/* the three blooms are the three game accents, out of focus:
+   Stillpoint gold, The Unsung teal, Shed green */
+.hero-glow{position:absolute; top:-64px; left:50%; transform:translateX(-50%);
   width:min(1500px,150vw); height:760px; pointer-events:none; z-index:0; opacity:.5;
   background:
-    radial-gradient(38% 46% at 22% 24%, rgba(124,107,245,.30), transparent 70%),
-    radial-gradient(34% 42% at 74% 16%, rgba(78,158,115,.24), transparent 70%),
-    radial-gradient(32% 40% at 52% 62%, rgba(192,138,90,.18), transparent 72%);
+    radial-gradient(38% 46% at 22% 24%, rgba(217,164,65,.24), transparent 70%),
+    radial-gradient(34% 42% at 74% 16%, rgba(91,168,160,.24), transparent 70%),
+    radial-gradient(32% 40% at 52% 62%, rgba(78,158,115,.20), transparent 72%);
   filter:blur(28px)}
-.hero{padding:96px 0 74px}
+.hero{padding-top:96px; padding-bottom:74px}
 .hero h1{font-size:clamp(3.6rem,15.5vw,11.5rem); line-height:.84;
   font-weight:900; letter-spacing:-.055em; margin-bottom:52px}
 .hero h1 .ln{display:block}
@@ -94,6 +99,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--bone); outline-offs
 .hero-sub{margin-bottom:26px}
 .lede{max-width:50ch; font-size:1.06rem; color:var(--ash)}
 .lede em{color:var(--bone); font-style:normal; font-weight:500}
+.lede-2{margin-top:14px}
 .links{display:flex; flex-wrap:wrap; gap:11px; margin-top:34px}
 .links a{font-family:var(--mono); font-size:11.5px; letter-spacing:.09em; color:var(--ash);
   border:1px solid var(--edge); border-radius:100px; padding:8px 16px; transition:all .2s}
@@ -113,7 +119,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--bone); outline-offs
 @keyframes slide{to{transform:translateX(-50%)}}
 
 /* ═══════════════════  SECTIONS  ═══════════════════ */
-.sec{padding:86px 0}
+.sec{padding-top:86px; padding-bottom:86px}
 .sec + .sec{border-top:1px solid var(--edge)}
 .sec-head{display:flex; align-items:baseline; gap:20px; margin-bottom:52px}
 .sec-head h2{font-size:clamp(1.9rem,4.6vw,3.1rem); letter-spacing:-.04em}
@@ -184,7 +190,44 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--bone); outline-offs
    Add class="proj-feature stack" instead and they run full card width. */
 .proj-feature.stack{grid-template-columns:1fr; gap:36px}
 .proj-feature.stack .proj-shots{justify-content:flex-start}
-.proj-feature.stack .shot{flex:1 1 300px; max-width:100%}
+.proj-feature.stack .shot{flex:1 1 300px; max-width:820px}
+
+/* ═══════════════════  GAMES  ═══════════════════
+   Cards rather than case studies: art first, one line of pitch, Play.
+   The art reuses .shot, so it gets the lightbox and the colour reveal. */
+.games{display:grid; grid-template-columns:repeat(3,1fr); gap:22px}
+.game{background:var(--panel); border:1px solid var(--edge); border-radius:20px;
+  overflow:hidden; position:relative; display:flex; flex-direction:column;
+  transition:border-color .35s, background .35s, box-shadow .35s}
+.game::before{content:""; position:absolute; inset:0 0 auto 0; height:1px; z-index:1;
+  background:linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity:.55; transition:opacity .35s}
+.game:hover{background:var(--panel-2); box-shadow:0 0 90px -34px var(--accent);
+  border-color:var(--edge-lit);
+  border-color:color-mix(in srgb, var(--accent) 34%, var(--edge))}
+.game:hover::before{opacity:1}
+.game .shot{flex:none}           /* .shot's flex-grow is for rows; here it would eat the card's slack */
+.game .shot img{border:0; border-radius:0; border-bottom:1px solid var(--edge);
+  aspect-ratio:16/9; object-fit:cover}
+.js .game.in .shot img{filter:grayscale(0) contrast(1) brightness(1)}
+.game:hover .shot img{filter:grayscale(0) contrast(1.02) brightness(1.04)}
+.game-body{padding:24px 26px 26px; display:flex; flex-direction:column; flex:1}
+.game .proj-head{margin-bottom:14px}
+.game h3{font-size:clamp(1.6rem,3vw,2rem); letter-spacing:-.035em; margin-bottom:12px}
+.game-pitch{color:var(--bone); font-size:1.02rem; line-height:1.5; margin-bottom:12px}
+.game-more{font-size:.95rem; color:var(--ash)}
+.game .tags{margin-top:18px}
+.game:hover .tags li{color:var(--ash)}
+.game-links{display:flex; align-items:center; flex-wrap:wrap; gap:10px 20px;
+  margin-top:auto; padding-top:24px}
+.game-links .more{margin-top:0}
+.play-btn{display:inline-flex; align-items:center; gap:8px; font-family:var(--mono); font-size:11px;
+  letter-spacing:.14em; text-transform:uppercase; font-weight:500;
+  color:var(--void); background:var(--accent); border:1px solid var(--accent);
+  border-radius:100px; padding:9px 18px; transition:background .2s,color .2s,transform .2s}
+.play-btn::before{content:""; border-style:solid; border-width:5px 0 5px 8px;
+  border-color:transparent transparent transparent currentColor}
+.play-btn:hover{background:transparent; color:var(--accent); border-color:var(--accent); transform:translateY(-1px)}
 
 /* ═══════════════════  EXPERIENCE  ═══════════════════ */
 .roles{display:flex; flex-direction:column}
@@ -215,10 +258,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--bone); outline-offs
 .edu p{font-size:.97rem}
 
 /* ═══════════════════  CONTACT  ═══════════════════ */
-.cta{padding:104px 0 40px}
+.cta{padding-top:104px; padding-bottom:40px}
 .cta h2{font-size:clamp(2.6rem,8.5vw,6rem); letter-spacing:-.05em; line-height:.94; margin-bottom:26px}
 .cta p{max-width:46ch; font-size:1.08rem; margin-bottom:34px}
-.foot{padding:34px 0 64px; border-top:1px solid var(--edge); display:flex;
+.foot{padding-top:34px; padding-bottom:64px; border-top:1px solid var(--edge); display:flex;
   justify-content:space-between; flex-wrap:wrap; gap:14px}
 
 /* ═══════════════════  PROJECT DETAIL PAGES  ═══════════════════ */
@@ -226,7 +269,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--bone); outline-offs
   letter-spacing:.14em; text-transform:uppercase; color:var(--ash); border:0}
 .back::before{content:"← "}
 .back:hover{color:var(--bone)}
-.detail-hero{padding:64px 0 56px; position:relative}
+.detail-hero{padding-top:64px; padding-bottom:56px; position:relative}
 .detail-hero h1{font-size:clamp(2.6rem,7.5vw,5.2rem); letter-spacing:-.05em; margin:18px 0 22px; line-height:.96}
 .detail-hero .lede{max-width:60ch; font-size:1.12rem}
 .detail-glow{position:absolute; top:-80px; left:50%; transform:translateX(-50%);
@@ -266,7 +309,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--bone); outline-offs
   -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
   display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; padding:5vh 5vw}
 .lightbox[hidden]{display:none}
-.lightbox img{max-width:min(460px,88vw); max-height:78vh; width:auto; border-radius:14px;
+/* max-height keeps phone screenshots narrow; the width cap is for the wide ones */
+.lightbox img{max-width:min(1200px,92vw); max-height:78vh; width:auto; border-radius:14px;
   border:1px solid var(--edge-lit)}
 .lb-cap{font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--ash)}
 .lb-close{position:absolute; top:22px; right:26px; width:42px; height:42px; border-radius:50%;
@@ -291,24 +335,27 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--bone); outline-offs
 @media (max-width:900px){
   :root{--pad:22px}
   .nav{gap:18px}
-  .hero{padding:56px 0 46px}
+  .hero{padding-top:56px; padding-bottom:46px}
   .hero h1{margin-bottom:36px}
   .hero-grid{grid-template-columns:1fr; gap:30px}
   .portrait{width:132px}
   .portrait img{height:165px}
-  .sec{padding:58px 0}
+  .sec{padding-top:58px; padding-bottom:58px}
   .sec-head{margin-bottom:36px}
   .proj{padding:26px 24px; border-radius:18px}
   .proj-feature{grid-template-columns:1fr; gap:32px}
   .proj-feature.flip .proj-copy,.proj-feature.flip .proj-shots{order:0}
   .proj-shots{max-width:300px}
+  .proj-feature.stack .proj-shots{max-width:none}
+  .games{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .game-body{padding:22px 22px 24px}
   .pae>div{grid-template-columns:1fr; gap:3px}
   .pae dt{padding-top:8px}
   .role{grid-template-columns:1fr; gap:10px}
   .cols{grid-template-columns:1fr; gap:48px}
   .kit-row{grid-template-columns:1fr; gap:3px}
-  .cta{padding:64px 0 30px}
-  .detail-hero{padding:34px 0 40px}
+  .cta{padding-top:64px; padding-bottom:30px}
+  .detail-hero{padding-top:34px; padding-bottom:40px}
   .detail-body{grid-template-columns:1fr; gap:44px}
   .side{position:static}
 }
@@ -350,7 +397,18 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--bone); outline-offs
         --bone:#000; --ash:#1c1c1c; --ash-dim:#575757; --accent:#575757}
   body{background:#fff; color:#1c1c1c; font-size:10.2pt; line-height:1.45; overflow:visible}
   body::after,.hero-glow,.detail-glow{display:none}
-  .topbar,.ticker,.portrait,.proj-shots,.foot,.cta p,.more,.lightbox,.gallery,.back{display:none !important}
+  .topbar,.ticker,.portrait,.proj-shots,.foot,.cta p,.more,.lightbox,.gallery,.back,
+  .screen-only,.proj-src,.game .shot,.game-links,.game-more{display:none !important}
+  /* games print as a short list: name, chips, one line */
+  .games{display:flex; flex-direction:column; gap:8pt}
+  .game{border:0; border-radius:0; background:#fff; box-shadow:none; break-inside:avoid}
+  .game::before{display:none}
+  .game-body{padding:0; display:grid; grid-template-columns:auto 1fr; column-gap:10pt; align-items:baseline}
+  .game .proj-head{grid-column:2; grid-row:1; margin:0}
+  .game h3{grid-column:1; grid-row:1; font-size:11.5pt; margin:0}
+  .game-pitch,.game .tags{grid-column:1 / -1; color:#1c1c1c}
+  .game-pitch{font-size:9.2pt; margin:2pt 0 0}
+  .lede-2{margin-top:4pt}
   .wrap{max-width:none; padding:0}
   .js .rv{opacity:1 !important; transform:none !important}
   a{color:#000; border-bottom:0}

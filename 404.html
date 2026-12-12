@@ -9,7 +9,9 @@
   (function () {
     var redirects = [
       { match: /^stil+points?$/,           repo: "Stillpoint" },
-      { match: /^sheds?(cardgame)?$/,       repo: "SHED-Card-Game" }
+      { match: /^sheds?(cardgame)?$/,       repo: "SHED-Card-Game" },
+      { match: /^(the)?unsung$/,            repo: "the-unsung" },
+      { match: /^subtext$/,                 repo: "subtext" }
     ];
     var parts = location.pathname.split("/");
     var first = parts[1] || "";
@@ -44,12 +46,13 @@
       Nothing here.
     </h1>
     <p style="max-width:44ch; font-size:1.06rem; margin-bottom:34px">
-      That page doesn't exist, or it moved. The work is all on the front page.
+      That page doesn't exist, or it moved. If you were after a game, they're all one click away.
     </p>
     <div class="links">
-      <a href="/">Back to the start</a>
-      <a href="/#work">Selected work</a>
+      <a href="https://garrett391.github.io/Stillpoint/">Play Stillpoint</a>
+      <a href="https://garrett391.github.io/the-unsung/">Play The Unsung</a>
       <a href="https://garrett391.github.io/SHED-Card-Game/">Play Shed</a>
+      <a href="/">Back to the start</a>
     </div>
   </main>
 </body>
