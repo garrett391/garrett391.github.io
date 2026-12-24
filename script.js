@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════
-   garrett-michael.github.io — shared behaviour
+   garrett391.github.io — shared behavior
    Loaded by index.html and every page under projects/
    ═══════════════════════════════════════════════════════════ */
 (function () {
@@ -42,15 +42,16 @@
       entries.forEach(function (e) {
         if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
       });
-    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.1 });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0 });
     items.forEach(function (el) { io.observe(el); });
   } else {
     items.forEach(function (el) { el.classList.add('in'); });
   }
 
   /* ── screenshot lightbox ──
-     Every .shot img becomes clickable. Wrapping each in a real
-     <button> keeps it keyboard-reachable without extra ARIA. */
+     Every .shot img becomes clickable, except game art, which is
+     already a link to the game. Wrapping each in a real <button>
+     keeps it keyboard-reachable without extra ARIA. */
   var lb = document.getElementById('lb');
   if (!lb) return;
 
@@ -62,7 +63,7 @@
   document.querySelectorAll('.shot').forEach(function (fig) {
     var img = fig.querySelector('img');
     var cap = fig.querySelector('figcaption');
-    if (!img) return;
+    if (!img || img.closest('a')) return;
 
     var btn = document.createElement('button');
     btn.type = 'button';
@@ -77,13 +78,22 @@
       lbCap.textContent = cap ? cap.textContent : '';
       lb.hidden = false;
       document.body.style.overflow = 'hidden';
+      setInert(true);
       lbClose.focus();
     });
   });
 
+  /* keep Tab inside the open lightbox */
+  function setInert(on) {
+    [document.querySelector('.topbar'), document.querySelector('main')].forEach(function (el) {
+      if (el) el.inert = on;
+    });
+  }
+
   function close() {
     lb.hidden = true;
-    lbImg.src = '';
+    setInert(false);
+    lbImg.removeAttribute('src');
     document.body.style.overflow = '';
     if (lastFocus) lastFocus.focus();
   }

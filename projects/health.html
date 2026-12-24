@@ -13,6 +13,7 @@
 <meta property="og:image" content="https://garrett391.github.io/images/health.jpg">
 <meta name="twitter:card" content="summary">
 <meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#09090A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600..900&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -28,6 +29,7 @@
   <div class="wrap">
     <a href="../index.html" class="mark">GM</a>
     <nav class="nav" id="nav">
+      <a href="../index.html#games">Games</a>
       <a href="../index.html#work">Work</a>
       <a href="../index.html#experience">Experience</a>
       <a href="../index.html#background">Background</a>
@@ -41,11 +43,11 @@
         <path d="M5 5l14 14"/><path d="M19 5L5 19"/>
       </svg>
     </button>
-    <button class="btn" id="pdf" type="button" aria-label="Résumé — opens the print dialog" title="Opens the print dialog — choose &quot;Save as PDF&quot;">
+    <button class="btn" id="pdf" type="button" aria-label="Print this page — opens the print dialog" title="Opens the print dialog — choose &quot;Save as PDF&quot;">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>
       </svg>
-      <span class="btn-label">Résumé</span>
+      <span class="btn-label">Print</span>
     </button>
   </div>
 </header>
@@ -56,8 +58,8 @@
   <section class="detail-hero wrap">
     <a class="back" href="../index.html#work">All work</a>
     <div class="proj-head" style="margin-bottom:0">
-      <span class="chip solid">Deployed</span>
-      <span class="chip">Private &mdash; screenshots only</span>
+      <span class="chip solid">Personal</span>
+      <span class="chip">Private</span>
     </div>
     <h1>C&amp;G Health Tracker</h1>
     <p class="lede">A Flask app my wife and I use every day to track meals, workouts, sleep,
@@ -75,7 +77,7 @@
   <section class="sec wrap" style="padding-top:0">
     <div class="gallery rv">
       <figure class="shot">
-        <img src="../images/health.jpg" alt="Home screen with profile selection and the five modules" width="560" height="1074">
+        <img src="../images/health.jpg" alt="Home screen with profile selection and the five modules" width="560" height="1069">
         <figcaption>Home &amp; profile select</figcaption>
       </figure>
     </div>
@@ -86,21 +88,19 @@
       <div class="prose rv">
 
         <h3>Why it exists</h3>
-        <p>We wanted one place to track everything health-related — meals, workouts, sleep,
-           hydration, and how we're actually doing. Everything on the market was single-user,
-           gated behind a subscription, or covered three of our five needs and padded the rest
-           with things we'd never open. Building it was faster than continuing to look.</p>
+        <p>Everything on the market was single-user, gated behind a subscription, or covered
+           three of our five needs and padded the rest with things we'd never open. Building it
+           was faster than continuing to look.</p>
 
         <h3>What it does</h3>
         <ul class="feature-list">
-          <li><span class="dot"></span><span><b>Daily check-in.</b> A one-minute log with optional
-            1–5 scales for mood, anxiety and energy, quick chips for what helped that day, and a
+          <li><span class="dot"></span><span><b>Daily check-in.</b> A one-minute log with four optional
+            1–10 scales, quick chips for what helped that day, and a
             free-text journal. The history view shows trend averages, and everything exports to
             CSV.</span></li>
-          <li><span class="dot"></span><span><b>Meals and nutrition.</b> Search a food database,
-            log a meal, and get a daily nutrition summary. When the database doesn't have
-            something, an LLM call estimates the nutrition from a plain description of what you
-            ate.</span></li>
+          <li><span class="dot"></span><span><b>Meals and nutrition.</b> Search a food list, log
+            a meal, and get the day's totals. For a food that isn't there, an LLM reads a photo of
+            its Nutrition Facts label or estimates from a plain description.</span></li>
           <li><span class="dot"></span><span><b>Workouts.</b> Plan a session by muscle group, add
             exercises and sets, record weight and reps per set, and review the history for any
             exercise with demo animations.</span></li>
@@ -112,33 +112,28 @@
         </ul>
 
         <h3>How it's built</h3>
-        <p>Python 3.12 and Flask 3.1, talking to an <strong>Azure SQL database</strong> through
-           <code>pyodbc</code> and ODBC Driver 18. Served by <code>gunicorn</code> on Azure App
-           Service. The front end is vendored Bootstrap 5 with a custom dark theme layered over it,
-           rendered through Jinja templates. Infrastructure is <strong>Bicep</strong>, so the whole
-           environment provisions and deploys with <code>azd up</code>.</p>
+        <p>The Flask app talks to <strong>Azure SQL</strong> through <code>pyodbc</code>,
+           <code>gunicorn</code> serves it on Azure App Service, and every push to
+           <code>main</code> deploys through GitHub Actions. The front end is vendored Bootstrap 5
+           under a custom dark theme.</p>
         <p>It didn't start as a Flask app. The first version was a local Access database doing
-           rudimentary meal logging. I migrated that to <strong>Azure SQL</strong>, then worked out
-           how to host a web app on App Service, and from there the modules went in one at a time —
-           workouts first. The Flask scaffolding came from Microsoft's Flask-on-App-Service
-           quickstart; that deployment sample is still in the repo and still works, and everything
-           above it is mine.</p>
+           rudimentary meal logging. I migrated that to Azure SQL, then worked out how to host a
+           web app on App Service, and from there the modules went in one at a time, workouts
+           first. The Flask scaffolding came from Microsoft's Flask-on-App-Service quickstart;
+           everything above it is mine.</p>
 
         <h3>Notes from building it</h3>
-        <p>The check-in module has the most interesting schema: a log table, a coping-strategies
-           lookup, a junction table between them, and a view that flattens the whole thing for the
-           trend queries. Normalising it properly meant the summary view stayed simple instead of
-           turning into a pile of string parsing.</p>
-        <p>There's no migration framework. Schema changes are numbered <code>.sql</code> files run
-           by hand, with one file kept as the current source of truth. For a two-person app that's
-           the right amount of process — but it's the first thing I'd replace if anyone else ever
-           had to deploy it.</p>
+        <p>The check-in schema is a log table, a coping-strategies lookup, a junction table
+           between them and a view that flattens all three for the trend queries. Normalizing it
+           kept the summary view simple instead of a pile of string parsing.</p>
+        <p>There's no migration framework. Schema changes are <code>.sql</code> files run by
+           hand. For a two-person app that's the right amount of process, but it's the first thing
+           I'd replace if anyone else ever had to deploy it.</p>
 
         <h3>What I'd change</h3>
-        <p><strong>Authentication.</strong> Right now you pick a name on the home page and see that
-           person's data. That's fine for a private deployment on a trusted network and it's why
-           this app isn't linked from anywhere — the journal in particular is sensitive. Real access
-           control is the prerequisite for it ever being exposed.</p>
+        <p><strong>Accounts.</strong> Every page sits behind one shared password. After that you
+           pick a name and see that person's data, so either of us can read the other's journal.
+           Fine for two people; per-person accounts come first if anyone else ever uses it.</p>
         <p><strong>Connection handling.</strong> Connections open and close per request, and a query
            that raises currently skips its close. Harmless at two users, wrong at twenty.</p>
         <p><strong>The nutrition estimates are estimates.</strong> They come from a language model
@@ -152,13 +147,13 @@
           <p class="sub">Stack</p>
           <ul class="stack-list">
             <li>Python 3.12</li><li>Flask 3.1</li><li>Azure SQL</li><li>pyodbc</li>
-            <li>Bootstrap 5</li><li>Jinja</li><li>gunicorn</li><li>Bicep</li>
+            <li>Bootstrap 5</li><li>Jinja</li><li>gunicorn</li><li>GitHub Actions</li>
             <li>Azure App Service</li><li>OpenAI API</li>
           </ul>
         </div>
         <div class="side-block">
           <p class="sub">Source</p>
-          <p class="note">The repository is private — it contains our personal health records.
+          <p class="note">The repository is private because it holds our health records.
              Happy to walk through the code in an interview.</p>
         </div>
       </aside>
@@ -168,8 +163,8 @@
   <section class="cta wrap">
     <div class="rv">
       <h2>Let's talk.</h2>
-      <p>About one of the games, a data science or applied ML role in San Diego or remote, or
-         anything else. Email is the fastest way to reach me.</p>
+      <p>About one of the games, or a data science or applied ML role in San Diego or remote.
+         Email is fastest.</p>
       <div class="links">
         <a href="mailto:garrett.michael@outlook.com">garrett.michael@outlook.com</a>
         <a href="https://www.linkedin.com/in/garrett-michael" target="_blank" rel="noopener">LinkedIn</a>
@@ -186,10 +181,10 @@
 
 <div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged screenshot" hidden>
   <button class="lb-close" id="lbClose" type="button" aria-label="Close">&times;</button>
-  <img id="lbImg" src="" alt="">
+  <img id="lbImg" alt="">
   <p class="lb-cap" id="lbCap"></p>
 </div>
 
-<script src="../script.js"></script>
+<script src="../script.js" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

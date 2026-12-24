@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════
-   garrett-michael.github.io — shared styles
+   garrett391.github.io — shared styles
    Loaded by index.html and every page under projects/
    ═══════════════════════════════════════════════════════════ */
 
@@ -15,7 +15,7 @@
   --edge-lit:#3A3A44;
   --bone:#F6F4F0;
   --ash:#8C8C96;
-  --ash-dim:#5E5E68;
+  --ash-dim:#85858F;
   --accent:#8C8C96;               /* per-card override */
 
   --display:'Fraunces', Georgia, serif;
@@ -149,6 +149,7 @@ main{position:relative; overflow-x:clip}
 .proj-src{font-family:var(--mono); font-size:11px; letter-spacing:.1em; color:var(--ash); border:0}
 .proj-src:hover{color:var(--accent)}
 .proj-src::after{content:" ↗"}
+.card-links .proj-src{padding:10px 0; margin:-10px 0}   /* taller tap target, same layout */
 .pae{display:flex; flex-direction:column; gap:15px; margin-top:6px}
 .pae>div{display:grid; grid-template-columns:70px 1fr; gap:18px; align-items:baseline}
 .pae dt{font-family:var(--mono); font-size:10px; letter-spacing:.16em; text-transform:uppercase;
@@ -173,6 +174,8 @@ main{position:relative; overflow-x:clip}
 .proj-shots{display:flex; gap:14px; justify-content:center; flex-wrap:wrap}
 .shot{flex:1 1 128px; min-width:0; margin:0}
 .shot button{display:block; width:100%; padding:0; border:0; background:none; cursor:zoom-in}
+.shot a{display:block; border:0}
+.game .shot a:focus-visible{outline-offset:-5px; border-radius:16px}   /* the card clips a ring drawn outside */
 /* height:auto is required. The <img> width/height attributes are presentational
    hints, and CSS width:100% alone does NOT override the height one — the image
    gets squeezed to whatever ratio those attributes claim. With height:auto the
@@ -192,8 +195,8 @@ main{position:relative; overflow-x:clip}
 
 /* ═══════════════════  GAMES  ═══════════════════
    Cards rather than case studies: art first, one line of pitch, Play.
-   The art reuses .shot, so it gets the lightbox and the colour reveal. */
-.games{display:grid; grid-template-columns:repeat(3,1fr); gap:22px}
+   The art reuses .shot for the colour reveal, and links to the game. */
+.games{display:grid; grid-template-columns:repeat(2,1fr); gap:22px}
 .game{background:var(--panel); border:1px solid var(--edge); border-radius:20px;
   overflow:hidden; position:relative; display:flex; flex-direction:column;
   transition:border-color .35s, background .35s, box-shadow .35s}
@@ -233,7 +236,8 @@ main{position:relative; overflow-x:clip}
 .role{display:grid; grid-template-columns:196px 1fr; gap:38px; padding:32px 0;
   border-top:1px solid var(--edge); align-items:start}
 .role:first-child{border-top:0; padding-top:0}
-.role-when{font-family:var(--mono); font-size:11.5px; letter-spacing:.09em; color:var(--ash-dim); padding-top:5px}
+.role .role-when{font-family:var(--mono); font-size:11.5px; letter-spacing:.09em; color:var(--ash-dim);
+  padding-top:5px; white-space:nowrap}
 .role.now .role-when{color:var(--bone)}
 .role h4{font-size:1.24rem; margin-bottom:9px; font-family:var(--display);
   font-weight:700; letter-spacing:-.025em}
@@ -341,6 +345,7 @@ main{position:relative; overflow-x:clip}
   .portrait img{height:165px}
   .sec{padding-top:58px; padding-bottom:58px}
   .sec-head{margin-bottom:36px}
+  .sec-note{margin:-20px 0 34px}
   .proj{padding:26px 24px; border-radius:18px}
   .proj-feature{grid-template-columns:1fr; gap:32px}
   .proj-feature.flip .proj-copy,.proj-feature.flip .proj-shots{order:0}
@@ -389,6 +394,21 @@ main{position:relative; overflow-x:clip}
   .nav a:last-child{border-bottom:0}
 }
 
+.print-only{display:none}
+.edu-note{margin-top:6px; font-size:.92rem}
+
+/* Phones: a menu jump lands the heading just under the 46px bar, and on a game
+   card Play sits right under the pitch. Screen only: a printed page is also
+   narrower than 700px and must keep the résumé layout. */
+@media screen and (max-width:700px){
+  html{scroll-padding-top:8px}
+  #top{scroll-margin-top:46px}
+  .games{grid-template-columns:1fr}
+  .game .card-links{order:1; margin-top:0; padding-top:6px}
+  .game-more{order:2; margin-top:22px}
+  .game .tags{order:3}
+}
+
 /* ═══════════════════  PRINT → RESUME  ═══════════════════ */
 @page{margin:.5in .55in}
 @media print{
@@ -397,7 +417,7 @@ main{position:relative; overflow-x:clip}
   body{background:#fff; color:#1c1c1c; font-size:10.2pt; line-height:1.45; overflow:visible}
   body::after,.hero-glow,.detail-glow{display:none}
   .topbar,.ticker,.portrait,.proj-shots,.foot,.cta p,.more,.lightbox,.gallery,.back,
-  .screen-only,.proj-src,.game .shot,.card-links,.game-more{display:none !important}
+  .screen-only,.proj-src,.game .shot,.game-more,.no-print,.lede-2,#contact{display:none !important}
   /* games print as a short list: name, chips, one line */
   .games{display:flex; flex-direction:column; gap:8pt}
   .game{border:0; border-radius:0; background:#fff; box-shadow:none; break-inside:avoid}
@@ -442,10 +462,10 @@ main{position:relative; overflow-x:clip}
   .tags li{font-size:7.6pt; padding:0; border:0; color:#575757}
   .tags li::after{content:"·"; margin:0 4pt; color:#8a8a8a}
   .tags li:last-child::after{content:""}
-  .role{grid-template-columns:74pt 1fr; gap:14pt; padding:7pt 0; break-inside:avoid}
+  .role{grid-template-columns:104pt 1fr; gap:14pt; padding:7pt 0; break-inside:avoid}
   .role h4{font-size:10.5pt; margin-bottom:2pt}
   .role p{font-size:9.2pt; max-width:none}
-  .role-when{font-size:8.4pt; padding-top:1pt}
+  .role .role-when{font-size:8.4pt; padding-top:1pt}
   .org-line{margin-bottom:9pt; font-size:8.4pt}
   .cols{grid-template-columns:1fr 1fr; gap:26pt}
   .sub{margin-bottom:7pt; padding-bottom:4pt; font-size:8.4pt}
@@ -463,4 +483,46 @@ main{position:relative; overflow-x:clip}
   .fact{padding:5pt 8pt}
   .side{position:static}
   .prose{font-size:9.4pt; gap:8pt; max-width:none}
+  /* résumé order on paper: header, experience, background, selected work, games.
+     Only the homepage's main has id="top"; detail pages are left alone. */
+  #top{display:flex; flex-direction:column}
+  .hero{order:0} #experience{order:1} #background{order:2} #work{order:3} #games{order:4}
+  .print-only{display:inline !important}
+  .pae>div:first-child{display:none !important}
+  /* A system sans embeds as real text. The web fonts are variable, and Chromium writes
+     those as Type 3, which loses the spaces in some text extractors. */
+  :root{--sans:Arial, Helvetica, sans-serif}
+  h1,h2,h3,h4,.k,.sub,.chip,.pae dt,.kit-key,.role-when,.org-line,.links a,.tags li,.hero-title{letter-spacing:0 !important}
+  .hero{padding:0 0 9pt}
+  .hero h1 .ln:last-child{padding-left:0}
+  .links{gap:10pt}
+  .links a{font-size:8.2pt}
+  #top .sec{padding:8pt 0}
+  #games{border-top:.5pt solid #bbb}
+  .sec-head{margin-bottom:6pt; break-after:avoid}
+  .org-line{font-size:7.8pt; break-after:avoid}
+  .role{padding:5pt 0}
+  .kit{gap:3pt}
+  .kit-val{line-height:1.32}
+  .edu{margin-bottom:6pt}
+  .edu h4{font-size:10pt; margin-bottom:1pt}
+  .edu p{font-size:9.2pt}
+  .edu .edu-note{font-size:8.6pt; margin-top:2pt}
+  /* a card may split between its rows instead of jumping whole to the next page */
+  .projects{display:block}
+  /* four games fit as two rows of two, which keeps the résumé to two pages */
+  .games{display:grid; grid-template-columns:1fr 1fr; gap:7pt 22pt}
+  .proj + .proj{margin-top:9pt}
+  .proj{break-inside:auto}
+  .proj h3{order:-1}
+  .proj-head{break-after:avoid}
+  .pae>div,.tags,.card-links{break-inside:avoid}
+  .tags{margin-top:3pt}
+  .game .tags{margin-top:2pt}
+  /* Play / Try it print as "Play: https://…", still a live link in the PDF */
+  .card-links,.proj .card-links{display:block; grid-column:1 / -1; padding:0; margin:1pt 0 0}
+  .play-btn{display:inline; background:none; border:0; padding:0; color:#000;
+    font-size:7.6pt; letter-spacing:0; text-transform:none; font-weight:400}
+  .play-btn::before{display:none}
+  .play-btn::after{content:": " attr(href)}
 }
